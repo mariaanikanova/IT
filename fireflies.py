@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Светлячки в ночном небе: простая версия."""
+
 import math
 import random
 import pygame
@@ -10,7 +10,7 @@ FPS = 60
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption('Светлячки в ночном небе — простая версия')
+pygame.display.set_caption('Светлячки в ночном небе')
 clock = pygame.time.Clock()
 
 
@@ -30,7 +30,7 @@ class Firefly:
         self.pos = Vector(x, y)
         self.vel = Vector(random.uniform(-2, 2), random.uniform(-2, 2))
         self.phase = random.uniform(0, 2 * math.pi)
-        self.color = (255, random.randint(205, 245), 95)
+        self.color =tuple( pygame.Color(random.choice(['yellow','pink','skyblue','orange','purple','limegreen'])))
 
     def move(self):
         self.pos.x += self.vel.x
@@ -48,9 +48,9 @@ class Firefly:
         alpha = int(50 + brightness * 130)
         glow_radius = self.radius * 5
         glow = pygame.Surface((glow_radius * 2, glow_radius * 2), pygame.SRCALPHA)
-        pygame.draw.circle(glow, (*self.color, alpha // 4),
+        pygame.draw.circle(glow, (*self.color[:3],int(alpha // 4)),
                            (glow_radius, glow_radius), glow_radius)
-        pygame.draw.circle(glow, (*self.color, alpha // 2),
+        pygame.draw.circle(glow, (*self.color[:3], int(alpha // 2)),
                            (glow_radius, glow_radius), self.radius * 2)
         screen.blit(glow, (int(self.pos.x) - glow_radius,
                            int(self.pos.y) - glow_radius))
